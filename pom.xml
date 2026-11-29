@@ -296,7 +296,7 @@ limitations under the License.
       <subscribe>mojohaus-dev+subscribe@googlegroups.com</subscribe>
       <unsubscribe>mojohaus-dev+unsubscribe@googlegroups.com</unsubscribe>
       <post>mojohaus-dev@googlegroups.com</post>
-      <archive>https://groups.google.com/forum/#!forum/mojohaus-dev</archive>
+      <archive>https://groups.google.com/g/mojohaus-dev</archive>
     </mailingList>
   </mailingLists>
 
@@ -965,7 +965,7 @@ limitations under the License.
       </activation>
 
       <build>
-        <!--- newer versions of plugins requires JDK 17 -->
+        <!-- Spotless and its formatters need JDK 17 -->
         <plugins>
           <plugin>
             <groupId>com.diffplug.spotless</groupId>
