@@ -719,7 +719,10 @@ limitations under the License.
                      a YAML front matter block, which loses the page's title, author and date -->
                 <exclude>**/src/site/markdown/**</exclude>
               </excludes>
-              <flexmark />
+              <flexmark>
+                <!-- keeps a front matter block, as in an issue template, from being rewritten into a heading -->
+                <extensions>YamlFrontMatter</extensions>
+              </flexmark>
             </markdown>
             <upToDateChecking>
               <enabled>true</enabled>
