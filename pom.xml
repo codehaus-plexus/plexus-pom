@@ -355,7 +355,6 @@ limitations under the License.
     <plexusDistMgmtSnapshotsUrl>https://central.sonatype.com/repository/maven-snapshots</plexusDistMgmtSnapshotsUrl>
 
     <project.build.outputTimestamp>2026-11-14T22:52:07Z</project.build.outputTimestamp>
-    <gpg.useagent>true</gpg.useagent>
     <spotless.action>apply</spotless.action>
     <invoker.streamLogsOnFailures>true</invoker.streamLogsOnFailures>
 
@@ -432,6 +431,11 @@ limitations under the License.
         <!-- set versions of common plugins for reproducibility, ordered alphabetically -->
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-artifact-plugin</artifactId>
+          <version>${version.maven-artifact-plugin}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-assembly-plugin</artifactId>
           <version>${version.maven-assembly-plugin}</version>
         </plugin>
@@ -444,10 +448,6 @@ limitations under the License.
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
           <version>${version.maven-compiler-plugin}</version>
-          <configuration>
-            <proc>${maven.compiler.proc}</proc>
-            <showDeprecation>${maven.compiler.showDeprecation}</showDeprecation>
-          </configuration>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -494,9 +494,6 @@ limitations under the License.
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-invoker-plugin</artifactId>
           <version>${version.maven-invoker-plugin}</version>
-          <configuration>
-            <streamLogsOnFailures>${invoker.streamLogsOnFailures}</streamLogsOnFailures>
-          </configuration>
           <dependencies>
             <!-- Groovy 4.0.31, the version of invoker 3.10.1, fails on JDK 27 (class file version 71) -->
             <dependency>
@@ -574,9 +571,6 @@ limitations under the License.
           <configuration>
             <!-- do not make the published team page fetch avatars from a third party -->
             <externalAvatarImages>false</externalAvatarImages>
-            <pluginManagementExcludes>
-              <exclude>org.eclipse.m2e:lifecycle-mapping</exclude>
-            </pluginManagementExcludes>
           </configuration>
         </plugin>
         <plugin>
@@ -883,7 +877,6 @@ limitations under the License.
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-artifact-plugin</artifactId>
-            <version>${version.maven-artifact-plugin}</version>
           </plugin>
         </plugins>
       </reporting>
