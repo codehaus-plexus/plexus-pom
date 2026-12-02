@@ -388,9 +388,9 @@ limitations under the License.
     <version.maven-surefire>3.6.1</version.maven-surefire>
     <version.njord>0.10.0</version.njord>
     <!-- declared explicitly so spotless does not pick a formatter version based on the running JDK -->
-    <version.open-java-format>21.0.2</version.open-java-format>
-    <version.palantir-java-format>2.103.0</version.palantir-java-format>
-    <!-- Java formatter of spotless: open-java-format, or palantir-java-format on JDK 17 to 20 (profile java17) -->
+    <version.open-java-format>21.1.2</version.open-java-format>
+    <!-- the 17 line of open-java-format, for JDK 17 to 20 (profile java17): 17.1.x formats as 21.1.x, so move both together -->
+    <version.open-java-format-17>17.1.0</version.open-java-format-17>
     <spotless.java-format.groupArtifact>dev.openjavaformat:open-java-format</spotless.java-format.groupArtifact>
     <spotless.java-format.version>${version.open-java-format}</spotless.java-format.version>
     <version.sisu-maven-plugin>1.1.2</version.sisu-maven-plugin>
@@ -988,14 +988,13 @@ limitations under the License.
       </build>
     </profile>
     <profile>
-      <!-- open-java-format needs JDK 21; palantir-java-format formats the same way on JDK 17 -->
+      <!-- open-java-format 21.x needs JDK 21; its 17 line formats the same way on JDK 17 -->
       <id>java17</id>
       <activation>
         <jdk>[17,21)</jdk>
       </activation>
       <properties>
-        <spotless.java-format.groupArtifact>com.palantir.javaformat:palantir-java-format</spotless.java-format.groupArtifact>
-        <spotless.java-format.version>${version.palantir-java-format}</spotless.java-format.version>
+        <spotless.java-format.version>${version.open-java-format-17}</spotless.java-format.version>
       </properties>
     </profile>
     <profile>
