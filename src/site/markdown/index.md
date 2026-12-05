@@ -56,7 +56,7 @@ Spotless runs at the `process-sources` phase and formats three kinds of file:
 - Markdown, with flexmark.
 
 What Spotless does with a violation depends on where the build runs. On your own machine, where the `CI`
-environment variable isn't set, the `format` profile sets `spotless.action=apply` and the build rewrites
+environment variable isn't set, the `spotless.action` property is `apply` and the build rewrites
 your sources. In CI, where `CI` is set, the `format-check` profile sets the action to `check` and the
 build fails instead. When CI fails on formatting, run `mvn spotless:apply` and commit the result.
 
