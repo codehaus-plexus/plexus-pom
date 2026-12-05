@@ -38,7 +38,7 @@ To use annotation processing, turn it on deliberately in your own POM.
 ### Enforced at build time
 
 The `maven-enforcer-plugin` plugin fails the build on a Maven version below the minimum and on a JDK below
-the baseline. Through `extra-enforcer-rules`, it also fails on any dependency containing bytecode newer
+the baseline. Its `enforceBytecodeVersion` rule also fails on any dependency containing bytecode newer
 than your compiler target.
 
 That last rule surprises people. A dependency compiled for a later JDK than you target fails the build

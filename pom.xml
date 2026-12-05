@@ -360,7 +360,6 @@ limitations under the License.
     <!-- managed versions, named version.<artifactId> as in org.apache:apache, so that a child
          can override any single one of them from its own POM or from the command line -->
     <version.apache-resource-bundles>1.8</version.apache-resource-bundles>
-    <version.extra-enforcer-rules>1.13.0</version.extra-enforcer-rules>
     <version.junit5>5.14.5</version.junit5>
     <version.maven-artifact-plugin>3.7.0</version.maven-artifact-plugin>
     <version.maven-assembly-plugin>3.8.0</version.maven-assembly-plugin>
@@ -722,13 +721,6 @@ limitations under the License.
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
-        <dependencies>
-          <dependency>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>extra-enforcer-rules</artifactId>
-            <version>${version.extra-enforcer-rules}</version>
-          </dependency>
-        </dependencies>
         <!-- one execution per rule, as in org.apache:apache, so that a child can relax or skip a
              single check without losing the other two -->
         <executions>
