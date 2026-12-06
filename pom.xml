@@ -328,10 +328,12 @@ limitations under the License.
       <name>${plexusDistMgmtSnapshotsName}</name>
       <url>${plexusDistMgmtSnapshotsUrl}</url>
     </snapshotRepository>
-    <!-- site distribution management must be override in child projects -->
+    <!-- The published site. Children override this with their own. Not an SCM URL: site:stage treats
+         every SCM URL as the same site, so a child would stage outside target/staging (#333).
+         Nothing publishes from this element: scm-publish uses pubScmUrl and site:deploy is skipped. -->
     <site>
       <id>github:gh-pages</id>
-      <url>${project.scm.developerConnection}</url>
+      <url>https://codehaus-plexus.github.io/plexus-pom/</url>
     </site>
   </distributionManagement>
 
