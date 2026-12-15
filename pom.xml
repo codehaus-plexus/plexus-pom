@@ -373,7 +373,8 @@ limitations under the License.
     <version.maven-gpg-plugin>3.2.8</version.maven-gpg-plugin>
     <version.maven-install-plugin>3.2.0</version.maven-install-plugin>
     <version.maven-invoker-plugin>3.10.1</version.maven-invoker-plugin>
-    <version.groovy>4.0.33</version.groovy>
+    <!-- Groovy for invoker scripts on JDK 17+ (java17+ profile); below 17 the invoker's own Groovy 4 is used -->
+    <version.groovy>6.0.1</version.groovy>
     <version.maven-jar-plugin>3.5.1</version.maven-jar-plugin>
     <version.maven-javadoc-plugin>3.12.0</version.maven-javadoc-plugin>
     <version.maven-plugin-tools>3.16.0</version.maven-plugin-tools>
@@ -494,24 +495,6 @@ limitations under the License.
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-invoker-plugin</artifactId>
           <version>${version.maven-invoker-plugin}</version>
-          <dependencies>
-            <!-- Groovy 4.0.31, the version of invoker 3.10.1, fails on JDK 27 (class file version 71) -->
-            <dependency>
-              <groupId>org.apache.groovy</groupId>
-              <artifactId>groovy</artifactId>
-              <version>${version.groovy}</version>
-            </dependency>
-            <dependency>
-              <groupId>org.apache.groovy</groupId>
-              <artifactId>groovy-json</artifactId>
-              <version>${version.groovy}</version>
-            </dependency>
-            <dependency>
-              <groupId>org.apache.groovy</groupId>
-              <artifactId>groovy-xml</artifactId>
-              <version>${version.groovy}</version>
-            </dependency>
-          </dependencies>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -965,6 +948,32 @@ limitations under the License.
       </activation>
 
       <build>
+        <pluginManagement>
+          <plugins>
+            <!-- Groovy 4.0.x cannot read JDK 28 class files (GROOVY-12438); Groovy 6 needs Java 17 -->
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-invoker-plugin</artifactId>
+              <dependencies>
+                <dependency>
+                  <groupId>org.apache.groovy</groupId>
+                  <artifactId>groovy</artifactId>
+                  <version>${version.groovy}</version>
+                </dependency>
+                <dependency>
+                  <groupId>org.apache.groovy</groupId>
+                  <artifactId>groovy-json</artifactId>
+                  <version>${version.groovy}</version>
+                </dependency>
+                <dependency>
+                  <groupId>org.apache.groovy</groupId>
+                  <artifactId>groovy-xml</artifactId>
+                  <version>${version.groovy}</version>
+                </dependency>
+              </dependencies>
+            </plugin>
+          </plugins>
+        </pluginManagement>
         <!-- Spotless and its formatters need JDK 17 -->
         <plugins>
           <plugin>
