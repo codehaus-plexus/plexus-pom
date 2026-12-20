@@ -515,9 +515,6 @@ limitations under the License.
             <execution>
               <id>default-descriptor</id>
               <phase>process-classes</phase>
-              <configuration>
-                <internalJavadocBaseUrl>./apidocs/</internalJavadocBaseUrl>
-              </configuration>
             </execution>
             <execution>
               <id>generate-helpmojo</id>
@@ -844,18 +841,6 @@ limitations under the License.
             <configuration>
               <skipEmptyReport>true</skipEmptyReport>
             </configuration>
-          </plugin>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-javadoc-plugin</artifactId>
-            <reportSets>
-              <reportSet>
-                <id>default</id>
-                <reports>
-                  <report>javadoc</report>
-                </reports>
-              </reportSet>
-            </reportSets>
           </plugin>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
