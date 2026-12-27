@@ -1,6 +1,6 @@
 # AGENTS.md for plexus-pom
 
-The [Codehaus Plexus contributing guide](https://github.com/codehaus-plexus/.github/blob/master/CONTRIBUTING.md) covers formatting and pull requests. This is the parent POM of every Codehaus Plexus project, so a change here reaches all of them. This file adds only what is easy to miss here.
+Follow the [Plexus guide](https://github.com/codehaus-plexus/.github/blob/master/CONTRIBUTING.md). Changes to this parent affect all inheriting projects.
 
 - A green build here proves little, because the repository has no code. Install the changed POM locally, set it as the parent of a project that uses the changed part, and run that project's `mvn verify`. Name the projects you built in the pull request.
 - Ask on the issue before you raise the Java or Maven baseline or add a plugin, profile or enforcer rule.

@@ -68,6 +68,8 @@ raised the Maven minimum from 3.6.3; it applies to building the project, not to 
 
 ## Contributing
 
+[AGENTS.md](AGENTS.md) explains how to test a parent change in a downstream project and which version properties children override.
+
 For the contribution process, see
 [CONTRIBUTING.md](https://github.com/codehaus-plexus/.github/blob/master/CONTRIBUTING.md).
 
